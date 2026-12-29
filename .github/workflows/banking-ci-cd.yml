@@ -1,0 +1,26 @@
+name: Banking Data Engineering CI/CD
+
+on:
+  push:
+    branches:
+      - main
+  pull_request:
+    branches:
+      - main
+
+jobs:
+  validate:
+    name: Validate Project
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout Repository
+        uses: actions/checkout@v4
+
+      - name: Display Project Information
+        run: |
+          echo "Banking Data Engineering Project"
+          echo "GitHub Actions workflow started successfully"
+
+      - name: List Project Files
+        run: ls -la
