@@ -27,13 +27,16 @@ jobs:
       - name: Display Project Information
         run: |
           echo "Banking Data Engineering Project"
-          echo "Python environment setup successful"
           python --version
 
       - name: Install Dependencies
         run: |
           python -m pip install --upgrade pip
-          pip install pytest
+          pip install -r requirements.txt
+
+      - name: Run Flake8 Code Quality Check
+        run: |
+          flake8 . --count --select=E9,F63,F7,F82 --show-source --statistics
 
       - name: Run Python Tests
         run: |
@@ -42,4 +45,3 @@ jobs:
       - name: List Project Files
         run: |
           ls -la
-          echo "Project validation completed"
