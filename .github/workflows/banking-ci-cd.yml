@@ -1,3 +1,4 @@
+
 name: Banking Data Engineering CI/CD
 
 on:
@@ -26,6 +27,7 @@ jobs:
       - name: Display Project Information
         run: |
           echo "Banking Data Engineering Project"
+          echo "Python environment setup successful"
           python --version
 
       - name: Install Dependencies
@@ -35,7 +37,9 @@ jobs:
 
       - name: Run Python Tests
         run: |
-          pytest --version
+          pytest tests/ -v
 
       - name: List Project Files
-        run: ls -la
+        run: |
+          ls -la
+          echo "Project validation completed"
